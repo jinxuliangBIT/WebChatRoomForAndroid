@@ -1,4 +1,7 @@
 # WebChatRoomForAndroid
+本项目是一个多模态实时智能聊天室的Android客户端，支持文本、图片和音频类型的消息。 
+它与OnlineChatRoomForDotNet、以及ChatRoomForVue三个仓库相互配合，构建了一个支持三种客户端类型（Web前端、WPF桌面应用和Android 原生应用）
+的典型移动互联应用。
 
 ## 程序截图
 
@@ -10,9 +13,9 @@
 
 ![语音消息录制](docs/images/voice-recording.png)
 
-**图片查看器**——全屏查看收到的图片，支持双指缩放、拖动、旋转与保存到相册：
+**现场拍照**——拍好的照片，可以立即上传发布，也可以从手机相册中选择现有图片发布：
 
-![图片查看器](docs/images/image-viewer.png)
+![现场拍照](docs/images/image-viewer.png)
 
 ## 功能特性
 
@@ -31,3 +34,9 @@
 - **消息体验**：系统消息（上线、下线、改名）居中显示，自己的消息靠右且在创建时就固定归属（之后改名不影响气泡对齐）；消息列表按消息 ID 去重，新消息与 AI 流式输出自动滚到底，用户上滑后不再强行跟随；双击消息复制文本到剪贴板；溢出菜单提供改名、音频文件管理、清空所有消息与关于。
 - **应用内更新**：关于对话框中可检查新版本，经 Retrofit 下载 APK 并显示进度，下载完成后通过 `FileProvider` 拉起系统安装界面。
 - **技术栈与工程配置**：Kotlin 2.4 + Jetpack Compose（Material 3）+ Hilt 依赖注入 + ViewModel/StateFlow；网络层为 SignalR Java 客户端（MessagePack 协议、5 秒 KeepAlive 心跳）与 Retrofit + Gson + OkHttp 日志拦截器；图片/拍摄走 `ActivityResultContracts`（`GetContent` / `TakePicture` + FileProvider）；compileSdk 37 / targetSdk 37 / minSdk 29，Java 17；界面锁定竖屏并自行处理配置变更。
+
+## 学习资源
+
+开发者为此项目创建了完备的学习资源，包容十多讲PPT，涵盖了从后端到前端四个项目的详细介绍。 请访问以下链接了解详情以及获取学习资源：
+
+[https://jinxuliang.com/Card/Detail/6afa69105942a2f88d948e78](https://jinxuliang.com/Card/Detail/6afa69105942a2f88d948e78)
